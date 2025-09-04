@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light">
+    <title>シート計算 | Stack Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">SP</span>
+        <span class="brand-text">Stack Planner</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="sr-only">Stack Planner</h1>
+
+      <section class="card">
+        <h2>設定</h2>
+        <div class="row">
+          <label for="boxSizeInput">1箱あたりの枚数</label>
+          <input id="boxSizeInput" type="number" min="1" step="1" value="250" inputmode="numeric" />
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>ロット別 在庫インプット</h2>
+        <div class="lot-grid" role="table" aria-label="ロット別 在庫入力">
+          <div class="lot-h" role="row">
+            <div role="columnheader">ロット</div>
+            <div role="columnheader">FP在庫枚数</div>
+            <div role="columnheader">実在庫数</div>
+            <div role="columnheader">打ち込み数</div>
+            <div role="columnheader"></div>
+          </div>
+          <div class="lot-r" role="row">
+            <div class="lot-name">ロット1</div>
+            <input id="lotFp1" class="lot-fp" type="number" min="0" inputmode="numeric" />
+            <input id="lotActual1" class="lot-actual" type="number" min="0" inputmode="numeric" />
+            <output id="lotPunch1">0</output>
+            <button class="lot-btn" data-lot="1" type="button">表示</button>
+          </div>
+          <div class="lot-r" role="row">
+            <div class="lot-name">ロット2</div>
+            <input id="lotFp2" class="lot-fp" type="number" min="0" inputmode="numeric" />
+            <input id="lotActual2" class="lot-actual" type="number" min="0" inputmode="numeric" />
+            <output id="lotPunch2">0</output>
+            <button class="lot-btn" data-lot="2" type="button">表示</button>
+          </div>
+          <div class="lot-r" role="row">
+            <div class="lot-name">ロット3</div>
+            <input id="lotFp3" class="lot-fp" type="number" min="0" inputmode="numeric" />
+            <input id="lotActual3" class="lot-actual" type="number" min="0" inputmode="numeric" />
+            <output id="lotPunch3">0</output>
+            <button class="lot-btn" data-lot="3" type="button">表示</button>
+          </div>
+          <div class="lot-r" role="row">
+            <div class="lot-name">ロット4</div>
+            <input id="lotFp4" class="lot-fp" type="number" min="0" inputmode="numeric" />
+            <input id="lotActual4" class="lot-actual" type="number" min="0" inputmode="numeric" />
+            <output id="lotPunch4">0</output>
+            <button class="lot-btn" data-lot="4" type="button">表示</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">合計打ち込み</div>
+            <div class="kpi-value"><output id="punchCount">0</output></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">良品</div>
+            <div class="kpi-value"><output id="goodMirror">0</output></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">不良</div>
+            <div class="kpi-value"><output id="defectCount">0</output></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card gradient">
+        <h2>品質インプット</h2>
+        <div class="row">
+          <label for="goodCount">良品数</label>
+          <input id="goodCount" type="number" min="0" inputmode="numeric" />
+        </div>
+        <div class="pills">
+          <span class="pill">打ち込み</span><span class="op">−</span><span class="pill">良品</span><span class="op">＝</span><span class="pill accent">不良</span>
+        </div>
+        <div class="callout">
+          <div class="bubble">
+            <div class="bubble-title">最新の結果</div>
+            <div class="bubble-body"><output id="bubbleDefect">0</output> 件の不良を検知</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="resetBtn" type="button" class="btn">入力をリセット</button>
+      </div>
+    </main>
+
+    <!-- モーダル: ロット別スタック -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div id="modalTitle" class="modal-title">ロット</div>
+          <button id="modalClose" class="modal-close" aria-label="閉じる">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="result-grid">
+            <div>箱数</div><output id="modalBoxCount" data-unit="箱">0</output>
+            <div>端数</div><output id="modalRem">0</output>
+          </div>
+          <div class="viz-block">
+            <div id="modalStack" class="stack" aria-label="ロットのスタック"></div>
+          </div>
+          <div class="viz-note">グラフをクリックすると閉じます</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
